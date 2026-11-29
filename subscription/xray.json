@@ -40,7 +40,7 @@
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "3.79.151.244",
+        "address": "3.71.18.52",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
         "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
@@ -50,7 +50,7 @@
     {
       "protocol": "vless",
       "settings": {
-        "address": "34.253.165.244",
+        "address": "3.254.232.103",
         "port": 443,
         "id": "fad6c240-14d0-47ce-9264-21c5f18689c1",
         "encryption": "none",
