@@ -76,6 +76,28 @@ def _check_keys(raw, allowed):
 def _host(value):
     if not isinstance(value, str) or not value or not HOST.match(value):
         raise _Reject("invalid_server")
+    if ":" in value:
+        try:
+            ipaddress.IPv6Address(value)
+        except ValueError:
+            raise _Reject("invalid_server")
+        return value
+    labels = value.rstrip(".").split(".")
+    if all(label.isdigit() for label in labels):
+        try:
+            ipaddress.IPv4Address(value.rstrip("."))
+        except ValueError:
+            raise _Reject("invalid_server")
+        return value
+    if len(value) > 253 or any(
+        not label
+        or len(label) > 63
+        or label.startswith("-")
+        or label.endswith("-")
+        or not re.match(r"^[A-Za-z0-9-]+$", label)
+        for label in labels
+    ):
+        raise _Reject("invalid_server")
     return value
 
 
@@ -283,19 +305,20 @@ def canonical_identity(outbound):
     return json.dumps(data, sort_keys=True, separators=(",", ":"))
 
 
+def _place_name(value):
+    if not isinstance(value, str):
+        return ""
+    cleaned = "".join(ch for ch in value if ch.isprintable()).strip()
+    return cleaned[:64]
+
+
 def _location(locations, tag):
-    entry = locations.get(tag) if isinstance(locations, dict) else None
+    entry = locations.get(tag) if isinstance(locations, dict) and isinstance(tag, str) else None
     if not isinstance(entry, dict):
         return "", "", ""
     code = entry.get("country_code")
-    country = entry.get("country")
-    city = entry.get("city")
     code = code.upper() if isinstance(code, str) and re.match(r"^[A-Za-z]{2}$", code) else ""
-    return (
-        code,
-        country.strip() if isinstance(country, str) else "",
-        city.strip() if isinstance(city, str) else "",
-    )
+    return (code, _place_name(entry.get("country")), _place_name(entry.get("city")))
 
 
 def extract(response, now=None):
@@ -307,6 +330,8 @@ def extract(response, now=None):
     outbounds = options.get("outbounds")
     if not isinstance(outbounds, list):
         raise ExtractionError("config response has no outbounds list")
+    if len(outbounds) > 10000:
+        raise ExtractionError("config response holds an implausible number of outbounds")
     moment = now if now is not None else datetime.now(timezone.utc)
     locations = response.get("outbound_locations")
     skipped = {}
@@ -332,7 +357,8 @@ def extract(response, now=None):
             continue
         normalizer = NORMALIZERS.get(kind)
         if normalizer is None:
-            skip("unsupported_type:%s" % kind, "unsupported")
+            safe_kind = re.sub(r"[^A-Za-z0-9_-]", "?", kind)[:32]
+            skip("unsupported_type:%s" % safe_kind, "unsupported")
             continue
         try:
             outbound = normalizer(raw, moment)
