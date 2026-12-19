@@ -68,4 +68,10 @@ jobs:
             exit 0
           fi
           git commit -m "Update subscription"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          done
           git push
