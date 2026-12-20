@@ -47,7 +47,8 @@
         "👽 Anonymous L 🌐",
         "🇩🇪 Germany · Frankfurt · SS",
         "🇩🇪 Germany · Frankfurt · SS #2",
-        "🇩🇪 Germany · Frankfurt · SS #3"
+        "🇩🇪 Germany · Frankfurt · SS #3",
+        "🇩🇪 Germany · Frankfurt · SS #4"
       ],
       "default": "👽 Anonymous L 🌐"
     },
@@ -57,7 +58,8 @@
       "outbounds": [
         "🇩🇪 Germany · Frankfurt · SS",
         "🇩🇪 Germany · Frankfurt · SS #2",
-        "🇩🇪 Germany · Frankfurt · SS #3"
+        "🇩🇪 Germany · Frankfurt · SS #3",
+        "🇩🇪 Germany · Frankfurt · SS #4"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
@@ -66,14 +68,6 @@
     {
       "type": "shadowsocks",
       "tag": "🇩🇪 Germany · Frankfurt · SS",
-      "server": "52.47.162.152",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇩🇪 Germany · Frankfurt · SS #2",
       "server": "35.177.239.242",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
@@ -81,11 +75,27 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇩🇪 Germany · Frankfurt · SS #3",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #2",
       "server": "34.240.134.106",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "qQ4kplaifPWkwN3F9zRDPbXzuT72YkTm0fasPR3uoUw="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #3",
+      "server": "63.180.248.242",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #4",
+      "server": "52.47.162.152",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
     },
     {
       "type": "direct",
