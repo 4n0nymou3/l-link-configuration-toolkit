@@ -50,22 +50,32 @@
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "34.240.134.106",
+        "address": "52.59.203.110",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
-        "password": "qQ4kplaifPWkwN3F9zRDPbXzuT72YkTm0fasPR3uoUw="
+        "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
       },
       "tag": "l-02-ss"
     },
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "52.59.203.110",
+        "address": "34.240.134.106",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
-        "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+        "password": "qQ4kplaifPWkwN3F9zRDPbXzuT72YkTm0fasPR3uoUw="
       },
       "tag": "l-03-ss"
+    },
+    {
+      "protocol": "shadowsocks",
+      "settings": {
+        "address": "15.224.220.226",
+        "port": 443,
+        "method": "2022-blake3-chacha20-poly1305",
+        "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
+      },
+      "tag": "l-04-ss"
     },
     {
       "tag": "direct",
