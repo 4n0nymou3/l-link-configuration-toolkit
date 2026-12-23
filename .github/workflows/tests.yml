@@ -48,6 +48,7 @@ jobs:
         xray:
           - v26.3.27
           - v26.11.9
+          - v26.12.22
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
