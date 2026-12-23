@@ -46,7 +46,10 @@ need_hiddify = pytest.mark.skipif(HIDDIFY is None, reason="hiddify-core binary n
 
 XRAY_FREEDOM = {
     "protocol": "freedom",
-    "settings": {"finalRules": [{"action": "allow", "network": "tcp,udp", "ip": ["127.0.0.0/8"]}]},
+    "settings": {
+        "firewall": [{"action": "allow", "network": "tcp,udp", "ip": ["127.0.0.0/8"]}],
+        "finalRules": [{"action": "allow", "network": "tcp,udp", "ip": ["127.0.0.0/8"]}],
+    },
 }
 
 
@@ -635,6 +638,8 @@ def test_xray_accepts_the_generated_config_unchanged(tmp_path):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Configuration OK" in result.stdout
+    deprecated = [line for line in (result.stdout + result.stderr).splitlines() if "deprecated" in line]
+    assert all("Shadowsocks" in line for line in deprecated), deprecated
 
 
 @need_xray
@@ -982,7 +987,7 @@ def test_real_xray_plaintext_vless_rule_matches_what_the_extractor_enforces(tmp_
 
     assert loads("10.0.0.2") and loads("127.0.0.1")
     public_loads = loads("8.8.8.8")
-    expected = {"26.3.23": True, "26.11.9": False}
+    expected = {"26.3.23": True, "26.11.9": False, "26.12.22": False}
     assert public_loads == expected.get(version, public_loads)
 
 
