@@ -8,7 +8,6 @@ from .links import certificate_pin
 TAG_PREFIX = "l-"
 BALANCER_TAG = "l-balancer"
 DIRECT_TAG = "direct"
-BLOCK_TAG = "block"
 KIND_LABELS = {"shadowsocks": "ss", "vless": "vless", "hysteria2": "hy2"}
 PRIVATE_RANGES = (
     "0.0.0.0/8",
@@ -148,10 +147,7 @@ def build_config(proxies):
             },
         ],
         "outbounds": outbounds
-        + [
-            {"tag": DIRECT_TAG, "protocol": "freedom"},
-            {"tag": BLOCK_TAG, "protocol": "blackhole"},
-        ],
+        + [{"tag": DIRECT_TAG, "protocol": "freedom"}],
         "routing": {
             "domainStrategy": "AsIs",
             "balancers": [
