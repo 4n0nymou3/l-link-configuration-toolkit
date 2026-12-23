@@ -206,7 +206,8 @@ If Hysteria2 is the only protocol in a response and its links are off, `sub.txt`
 
 **Minimum versions**
 
-- Xray-core **26.3.27 or newer** (stable). The first release that works is 26.3.23, but it is marked as a pre-release; every release between 26.1.13 and 26.3.23 was tried and fails. CI tests 26.3.27 and 26.11.9.
+- Xray-core **26.3.27 or newer** (stable). The first release that works is 26.3.23, but it is marked as a pre-release; every release between 26.1.13 and 26.3.23 was tried and fails. CI tests 26.3.27, 26.11.9 and 26.12.22.
+- On Xray-core 26.12.22, `xray.json` loads and prints a deprecation warning for Shadowsocks outbounds. The warning comes from the protocol the upstream servers use, not from the file format: the core still accepts and runs them, and the client side cannot change the protocol.
 - sing-box **1.14.0 or newer**: the rule sets use the `http_client` option, which the sing-box documentation marks as new in 1.14.0. Tested with 1.14.4.
 - Hiddify core 5.9.8 was used to test how Hiddify imports the files.
 - `xray.json` needs the usual `geoip.dat` and `geosite.dat` files because it uses the standard `geosite:category-ir` and `geoip:ir` tags. Bare Xray-core without them refuses to load the file.
@@ -218,7 +219,7 @@ A field that a core does not know is ignored silently (Xray) or rejected, so not
 
 | Setting from the source | `sub.txt` | `singbox.json` | `xray.json` |
 | --- | --- | --- | --- |
-| VLESS `packet_encoding` (`xudp`) | yes (`packetEncoding=xudp`) | yes | **no field exists.** Xray's VLESS outbound has no packet encoding option (checked in the source of 26.3.23 and 26.11.9). Xray carries VLESS UDP as XUDP when the flow is `xtls-rprx-vision`, and by default otherwise (except ports 53 and 443). So `xudp` is what Xray does anyway; a plain packet encoding cannot be requested from the JSON file. |
+| VLESS `packet_encoding` (`xudp`) | yes (`packetEncoding=xudp`) | yes | **no field exists.** Xray's VLESS outbound has no packet encoding option (checked in the source of 26.3.23, 26.11.9 and 26.12.22). Xray carries VLESS UDP as XUDP when the flow is `xtls-rprx-vision`, and by default otherwise (except ports 53 and 443). So `xudp` is what Xray does anyway; a plain packet encoding cannot be requested from the JSON file. |
 | VLESS explicit `network: tcp` (UDP disabled) | no | yes | no |
 | Hysteria2 `pre_initial_junk` | no | no | yes |
 | Hysteria2 certificate | pin, only when links are enabled | embedded and verified | pinned |
@@ -229,7 +230,7 @@ Hiddify adds `xudp` to every VLESS link, with or without the `packetEncoding` pa
 
 **Hysteria2 and `pre_initial_junk`.** The upstream's Hysteria2 variant is a stock Hysteria2 server plus a client-side evasion: before the QUIC handshake the client sends one random 8 to 64 byte UDP datagram. The documented default is `false`, and so is a missing or `null` value. Only `xray.json` can reproduce it (a `finalmask` UDP `noise` mask, resent every 30 to 60 seconds; the official client sends it on each new UDP flow). Stock sing-box and share links cannot, so those entries work as plain Hysteria2.
 
-**VLESS without transport security.** A VLESS entry with neither TLS nor Reality has no encryption. Xray 26.11.9 refuses to load a whole configuration that contains one for a public address (Xray 26.3.x does not check this). Such an entry is therefore rejected with the reason `vless_without_security` unless its server is a private, loopback or link-local IP address.
+**VLESS without transport security.** A VLESS entry with neither TLS nor Reality has no encryption. Xray 26.11.9 and 26.12.22 refuse to load a whole configuration that contains one for a public address (Xray 26.3.x does not check this). Such an entry is therefore rejected with the reason `vless_without_security` unless its server is a private, loopback or link-local IP address.
 
 ## Security
 
