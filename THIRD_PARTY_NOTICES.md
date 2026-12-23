@@ -36,7 +36,7 @@ The test workflow downloads the following release files, checks their SHA-256 ha
 
 | Tool | Version | License as declared by the project |
 | --- | --- | --- |
-| Xray-core | v26.3.27 and v26.11.9 | MPL-2.0 |
+| Xray-core | v26.3.27, v26.11.9 and v26.12.22 | MPL-2.0 |
 | sing-box | v1.14.4 | GPL-3.0-or-later with the additional term that no derivative work may use the name or imply association with the application without prior consent |
 | Hiddify core | v5.9.8 | GPL-3.0 with Section 7 additional permissions and restrictions (among them: non-commercial use, forks must stay open source and must not use the original name) |
 | v2fly geoip data (`geoip.dat`) | 202611080027 | CC BY-SA 4.0 |
