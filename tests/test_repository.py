@@ -196,7 +196,7 @@ def test_the_core_lock_file_is_complete_checksummed_and_stable_only():
             assert re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
             assert entry["url"].startswith("https://github.com/")
             assert "pre" not in entry["url"].lower()
-    assert set(lock["xray"]) == {"v26.3.27", "v26.11.9"}
+    assert set(lock["xray"]) == {"v26.3.27", "v26.11.9", "v26.12.22"}
 
 
 def test_ci_matrix_matches_the_lock_file():
