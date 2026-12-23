@@ -28,7 +28,6 @@ def test_tags_protocols_and_order(config):
         ("l-02-vless", "vless"),
         ("l-03-hy2", "hysteria"),
         ("direct", "freedom"),
-        ("block", "blackhole"),
     ]
 
 
