@@ -41,7 +41,7 @@ URLTEST_URL = "https://www.gstatic.com/generate_204"
 
 PROFILE_NAME = "\U0001F47D Anonymous L \U0001F680"
 URLTEST_NAME = "\U0001F47D Anonymous L \U0001F310"
-IRAN_RULES_BASE_URL = "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/"
+IRAN_RULES_BASE_URL = "https://raw.githubusercontent.com/FDeghy/Iran-sing-box-rules/rule-set/"
 
 SUBSCRIPTION_HEADER = (
     "//profile-title: base64:" + base64.b64encode(PROFILE_NAME.encode("utf-8")).decode("ascii"),
