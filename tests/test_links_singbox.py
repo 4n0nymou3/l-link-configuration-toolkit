@@ -196,7 +196,7 @@ def test_iran_split_routing_dns_and_cache(proxies):
     assert set(sets) == {"geosite-ir", "geoip-ir"}
     for item in sets.values():
         assert item["type"] == "remote" and item["format"] == "binary"
-        assert item["url"].startswith("https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/")
+        assert item["url"].startswith("https://raw.githubusercontent.com/FDeghy/Iran-sing-box-rules/")
         assert item["http_client"] == {"detour": "direct"}
     iran_rule = route["rules"][3]
     assert iran_rule == {"rule_set": ["geosite-ir", "geoip-ir"], "outbound": "direct"}
