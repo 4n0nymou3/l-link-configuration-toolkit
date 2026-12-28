@@ -68,14 +68,6 @@
     {
       "type": "shadowsocks",
       "tag": "🇩🇪 Germany · Frankfurt · SS",
-      "server": "8.209.80.18",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇩🇪 Germany · Frankfurt · SS #2",
       "server": "18.171.177.185",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
@@ -83,19 +75,27 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇩🇪 Germany · Frankfurt · SS #3",
-      "server": "108.129.217.173",
-      "server_port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "GIM18SOI+mwRVwvcvIFsbPZGrgxwfj23FpKQ9SDayZw="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇩🇪 Germany · Frankfurt · SS #4",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #2",
       "server": "13.38.26.73",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #3",
+      "server": "18.202.227.110",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "gWZCoDx+g+LQcteNL7+g1k2a3+mFhugZgAUV2LkVCSE="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇩🇪 Germany · Frankfurt · SS #4",
+      "server": "47.87.180.237",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
     },
     {
       "type": "direct",
