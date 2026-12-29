@@ -40,30 +40,30 @@
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "18.175.119.250",
+        "address": "18.202.227.110",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
-        "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+        "password": "gWZCoDx+g+LQcteNL7+g1k2a3+mFhugZgAUV2LkVCSE="
       },
       "tag": "l-01-ss"
     },
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "47.87.180.237",
+        "address": "63.176.131.214",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
-        "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+        "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
       },
       "tag": "l-02-ss"
     },
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "18.202.227.110",
+        "address": "18.175.251.16",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
-        "password": "gWZCoDx+g+LQcteNL7+g1k2a3+mFhugZgAUV2LkVCSE="
+        "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
       },
       "tag": "l-03-ss"
     },
