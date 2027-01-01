@@ -40,7 +40,7 @@
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "47.254.141.96",
+        "address": "3.123.42.18",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
         "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
@@ -60,7 +60,7 @@
     {
       "protocol": "shadowsocks",
       "settings": {
-        "address": "16.60.116.242",
+        "address": "18.135.98.127",
         "port": 443,
         "method": "2022-blake3-chacha20-poly1305",
         "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
