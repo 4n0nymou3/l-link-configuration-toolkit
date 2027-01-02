@@ -66,10 +66,10 @@
     {
       "type": "shadowsocks",
       "tag": "🇩🇪 Germany · Frankfurt · SS",
-      "server": "3.123.42.18",
+      "server": "47.245.168.184",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+      "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
     },
     {
       "type": "shadowsocks",
@@ -82,7 +82,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇩🇪 Germany · Frankfurt · SS #3",
-      "server": "8.208.203.187",
+      "server": "8.211.215.10",
       "server_port": 443,
       "method": "2022-blake3-chacha20-poly1305",
       "password": "w0edMDM9bbmFnZuXr9rLf2TaFUXbPZcPsJ5MFKumgKw="
